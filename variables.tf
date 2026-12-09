@@ -6,12 +6,19 @@ Required:
     - target_id
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     policy_id = string
     target_id = string
     region    = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -19,7 +26,7 @@ EOT
         (can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", v.policy_id))) || (contains(["SELF_MANAGED_SECURITY_HUB"], v.policy_id))
       )
     ])
-    error_message = "any of: must be a valid UUID; must be one of: SELF_MANAGED_SECURITY_HUB"
+    error_message = "any of: must be a valid UUID; must be one of: \"SELF_MANAGED_SECURITY_HUB\""
   }
   validation {
     condition = alltrue([
